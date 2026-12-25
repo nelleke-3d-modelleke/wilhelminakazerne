@@ -86,7 +86,7 @@ ONB=[]
 for a,b in((OMT[i],OMT[i+1]) for i in range(7)): pass
 from matplotlib.textpath import TextPath; from matplotlib.font_manager import FontProperties
 _lt=shapely.union_all([]); 
-for q in TextPath((0,0),'Centrum voor de Kunsten',size=100,prop=FontProperties(fname='/usr/share/fonts/TTF/DejaVuSerifCondensed-Bold.ttf')).to_polygons(): _lt=_lt.symmetric_difference(Polygon(q).buffer(0))
+for q in TextPath((0,0),'Centrum voor de Kunsten',size=100,prop=FontProperties(fname=ROOT+'/scripts/lettertype/DejaVuSerifCondensed-Bold.ttf')).to_polygons(): _lt=_lt.symmetric_difference(Polygon(q).buffer(0))
 _b=_lt.bounds; _lt=shapely.affinity.translate(shapely.affinity.scale(_lt,5640/(_b[2]-_b[0]),385/(_b[3]-_b[1]),origin=(_b[0],_b[1])),30-2820-_b[0],4490-_b[1]); zet('Letters Centrum voor de Kunsten',pp(_lt,-62,-22),G1,'wit'); zet('Letters - afstandhouders',comp([buis((x,-24,4650),(x,10,4650),8) for x in range(-2700,2800,300)]),G1,'staal')
 MM=lambda *u:[schuif(q*1000,0,0) for q in u]
 la=comp([box(-70,70,-12,5,3900,4040),buis((0,-10,3980),(0,-160,3980),12),Part.makeCone(30,120,70,V(0,-160,3930)),Part.makeCylinder(120,14,V(0,-160,3916)),Part.makeCone(85,110,-0 or 1,V(0,-160,3700)),Part.makeCylinder(60,12,V(0,-160,3650))]+[buis((85*math.cos(t),-160+85*math.sin(t),3655),(112*math.cos(t),-160+112*math.sin(t),3918),6) for t in np.arange(0,6.2,math.pi/3)]); reeks('Lantaarn bij de deuren',la,MM(-1.0,1.0),G1,'zwart'); reeks('Lantaarn - glas',Part.makeCone(82,108,255,V(0,-160,3660)),MM(-1.0,1.0),G1,'lamp')
