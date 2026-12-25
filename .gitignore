@@ -1,0 +1,10 @@
+*.FCBak
+__pycache__/
+model/archief/
+renders/*.npz
+# foto's van derden: alleen de bronlijsten gaan mee
+referentie/**
+!referentie/
+!referentie/kerk/
+!referentie/commons.json
+!referentie/kerk/commons_kerk.json
